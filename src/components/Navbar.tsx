@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronDown,
   FileText,
@@ -45,18 +45,12 @@ export function Navbar() {
     setPrevPathname(pathname);
     setScrollSpyPath('/');
     setHoveredPath(null);
+    setScrolled(false);
   }
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const updateOnScroll = () => {
-      setScrolled(window.scrollY > 10);
+      setScrolled(window.scrollY > 40);
 
       if (pathname !== '/') return;
 
@@ -68,7 +62,7 @@ export function Navbar() {
         return;
       }
 
-      const triggerY = Math.min(220, window.innerHeight * 0.32);
+      const triggerY = Math.min(240, window.innerHeight * 0.34);
       let currentPath = '/';
       for (const sec of HOME_SCROLL_SECTIONS) {
         const el = document.getElementById(sec.id);
@@ -79,8 +73,12 @@ export function Navbar() {
       setScrollSpyPath(currentPath);
     };
 
+    const rafId = requestAnimationFrame(updateOnScroll);
     window.addEventListener('scroll', updateOnScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateOnScroll);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', updateOnScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -114,28 +112,29 @@ export function Navbar() {
         )?.to ?? '/';
 
   const activeUnderlineTarget = hoveredPath ?? currentRoutePath;
+  const isTransparent = !scrolled;
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
+      className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 border-b ${
         scrolled
-          ? 'bg-white/98 backdrop-blur-md border-[#D4DDD8] shadow-[0_8px_28px_rgba(6,41,23,0.08)]'
-          : 'bg-white/95 backdrop-blur-md border-[#E2E7E4]'
+          ? 'bg-white/96 backdrop-blur-md border-[#E2E7E4] shadow-[0_6px_24px_rgba(6,41,23,0.08)]'
+          : 'bg-transparent border-transparent'
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between gap-6">
+        <div className="flex h-22 items-center justify-between gap-6">
           <Link
             to="/"
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#125B33] rounded-lg"
           >
-            <AtharvLogo size="sm" inverted={false} />
+            <AtharvLogo size="sm" inverted={isTransparent} />
           </Link>
 
           <nav
             aria-label="Primary Navigation"
             onMouseLeave={() => setHoveredPath(null)}
-            className="hidden lg:flex items-center gap-2"
+            className="hidden lg:flex items-center gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const active = currentRoutePath === item.to;
@@ -162,7 +161,9 @@ export function Navbar() {
                             stiffness: 420,
                             damping: 32,
                           }}
-                          className="absolute inset-0 rounded-lg bg-[#F6F8F7]"
+                          className={`absolute inset-0 rounded-lg ${
+                            isTransparent ? 'bg-white/10' : 'bg-[#F6F8F7]'
+                          }`}
                         />
                       )}
 
@@ -170,9 +171,13 @@ export function Navbar() {
                         to={item.to}
                         onClick={() => setServicesOpen(false)}
                         className={`relative z-10 inline-flex items-center text-[15px] transition-colors ${
-                          active
-                            ? 'font-semibold text-[#125B33]'
-                            : 'font-medium text-[#111915] hover:text-[#125B33]'
+                          isTransparent
+                            ? active
+                              ? 'font-semibold text-[#F4C93B]'
+                              : 'font-medium text-white/95 hover:text-[#F4C93B]'
+                            : active
+                              ? 'font-semibold text-[#125B33]'
+                              : 'font-medium text-[#111915] hover:text-[#125B33]'
                         }`}
                       >
                         <span>{item.label}</span>
@@ -183,11 +188,15 @@ export function Navbar() {
                         aria-label="Toggle Services Menu"
                         aria-expanded={servicesOpen}
                         onClick={() => setServicesOpen((prev) => !prev)}
-                        className="relative z-10 ml-1 inline-flex h-6 w-6 items-center justify-center rounded-md text-[#4D5952] hover:text-[#125B33] cursor-pointer"
+                        className={`relative z-10 ml-1 inline-flex h-6 w-6 items-center justify-center rounded-md cursor-pointer transition-colors ${
+                          isTransparent
+                            ? 'text-white/80 hover:text-[#F4C93B]'
+                            : 'text-[#4D5952] hover:text-[#125B33]'
+                        }`}
                       >
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-200 ${
-                            servicesOpen ? 'rotate-180 text-[#125B33]' : ''
+                            servicesOpen ? 'rotate-180' : ''
                           }`}
                         />
                       </button>
@@ -253,9 +262,13 @@ export function Navbar() {
                     to={item.to}
                     end={item.to === '/'}
                     className={`relative inline-flex items-center rounded-lg px-3.5 py-2 text-[15px] transition-colors ${
-                      active
-                        ? 'font-semibold text-[#125B33]'
-                        : 'font-medium text-[#111915] hover:text-[#125B33]'
+                      isTransparent
+                        ? active
+                          ? 'font-semibold text-[#F4C93B]'
+                          : 'font-medium text-white/95 hover:text-[#F4C93B]'
+                        : active
+                          ? 'font-semibold text-[#125B33]'
+                          : 'font-medium text-[#111915] hover:text-[#125B33]'
                     }`}
                   >
                     {hoveredPath === item.to && (
@@ -266,7 +279,9 @@ export function Navbar() {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-lg bg-[#F6F8F7]"
+                        className={`absolute inset-0 rounded-lg ${
+                          isTransparent ? 'bg-white/10' : 'bg-[#F6F8F7]'
+                        }`}
                       />
                     )}
                     <span className="relative z-10">{item.label}</span>
@@ -294,9 +309,17 @@ export function Navbar() {
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#D4DDD8] bg-white px-4 py-2.5 text-sm font-semibold text-[#125B33] transition-colors hover:bg-[#F6F8F7]"
+              className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                isTransparent
+                  ? 'border-white/30 bg-transparent text-white hover:bg-white/10'
+                  : 'border-[#D4DDD8] bg-white text-[#125B33] hover:bg-[#F6F8F7]'
+              }`}
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle
+                className={`h-4 w-4 ${
+                  isTransparent ? 'text-[#F4C93B]' : 'text-[#125B33]'
+                }`}
+              />
               <span>WhatsApp</span>
             </motion.a>
 
@@ -305,7 +328,7 @@ export function Navbar() {
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#125B33] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#092D1B]"
               >
-                <FileText className="h-4 w-4" />
+                <FileText className="h-4 w-4 text-[#F4C93B]" />
                 <span>Request Quote</span>
               </Link>
             </motion.div>
@@ -316,7 +339,11 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#D4DDD8] text-[#062917] cursor-pointer"
+            className={`inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border cursor-pointer transition-colors ${
+              isTransparent
+                ? 'border-white/30 bg-transparent text-white'
+                : 'border-[#D4DDD8] bg-white text-[#062917]'
+            }`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -329,7 +356,11 @@ export function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22 }}
-              className="overflow-hidden border-t border-[#E2E7E4] lg:hidden"
+              className={`overflow-hidden border-t rounded-b-2xl px-2 lg:hidden ${
+                isTransparent
+                  ? 'border-white/15 bg-[#062917]/95 backdrop-blur-xl text-white'
+                  : 'border-[#E2E7E4] bg-white text-[#111915]'
+              }`}
             >
               <div className="py-4 space-y-1">
                 {NAV_ITEMS.map((item) =>
@@ -341,9 +372,13 @@ export function Navbar() {
                           onClick={() => setMobileOpen(false)}
                           className={({ isActive }) =>
                             `flex-1 rounded-lg px-3.5 py-2.5 text-base ${
-                              isActive
-                                ? 'bg-[#F6F8F7] font-semibold text-[#125B33] border-l-4 border-[#125B33]'
-                                : 'font-medium text-[#111915] hover:bg-[#F6F8F7]'
+                              isTransparent
+                                ? isActive
+                                  ? 'bg-white/10 font-semibold text-[#F4C93B] border-l-4 border-[#125B33]'
+                                  : 'font-medium text-white hover:bg-white/10'
+                                : isActive
+                                  ? 'bg-[#F6F8F7] font-semibold text-[#125B33] border-l-4 border-[#125B33]'
+                                  : 'font-medium text-[#111915] hover:bg-[#F6F8F7]'
                             }`
                           }
                         >
@@ -354,23 +389,37 @@ export function Navbar() {
                           aria-label="Expand Services"
                           aria-expanded={mobileServicesOpen}
                           onClick={() => setMobileServicesOpen((prev) => !prev)}
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#4D5952] hover:bg-[#F6F8F7]"
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg ${
+                            isTransparent
+                              ? 'text-white/80 hover:bg-white/10'
+                              : 'text-[#4D5952] hover:bg-[#F6F8F7]'
+                          }`}
                         >
                           <ChevronDown
                             className={`h-4 w-4 transition-transform ${
-                              mobileServicesOpen ? 'rotate-180 text-[#125B33]' : ''
+                              mobileServicesOpen ? 'rotate-180' : ''
                             }`}
                           />
                         </button>
                       </div>
                       {mobileServicesOpen && (
-                        <div className="ml-3 border-l-2 border-[#E2E7E4] pl-3 space-y-1">
+                        <div
+                          className={`ml-3 border-l-2 pl-3 space-y-1 ${
+                            isTransparent
+                              ? 'border-white/15'
+                              : 'border-[#E2E7E4]'
+                          }`}
+                        >
                           {INSULATION_SERVICES.map((srv) => (
                             <Link
                               key={srv.id}
                               to={`/services#${srv.id}`}
                               onClick={() => setMobileOpen(false)}
-                              className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#4D5952] hover:bg-[#F6F8F7] hover:text-[#125B33]"
+                              className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${
+                                isTransparent
+                                  ? 'text-[#D1DFD6] hover:bg-white/10 hover:text-[#F4C93B]'
+                                  : 'text-[#4D5952] hover:bg-[#F6F8F7] hover:text-[#125B33]'
+                              }`}
                             >
                               <span>{srv.title}</span>
                               <span className="font-mono text-xs">
@@ -389,9 +438,13 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
                         `block rounded-lg px-3.5 py-2.5 text-base ${
-                          isActive
-                            ? 'bg-[#F6F8F7] font-semibold text-[#125B33] border-l-4 border-[#125B33]'
-                            : 'font-medium text-[#111915] hover:bg-[#F6F8F7]'
+                          isTransparent
+                            ? isActive
+                              ? 'bg-white/10 font-semibold text-[#F4C93B] border-l-4 border-[#125B33]'
+                              : 'font-medium text-white hover:bg-white/10'
+                            : isActive
+                              ? 'bg-[#F6F8F7] font-semibold text-[#125B33] border-l-4 border-[#125B33]'
+                              : 'font-medium text-[#111915] hover:bg-[#F6F8F7]'
                         }`
                       }
                     >
@@ -402,7 +455,11 @@ export function Navbar() {
                 <div className="grid grid-cols-2 gap-3 pt-3">
                   <a
                     href="tel:+919824906624"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D4DDD8] py-3 text-sm font-semibold text-[#125B33]"
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-lg border py-3 text-sm font-semibold ${
+                      isTransparent
+                        ? 'border-white/25 bg-white/10 text-white'
+                        : 'border-[#D4DDD8] bg-[#F6F8F7] text-[#125B33]'
+                    }`}
                   >
                     <Phone className="h-4 w-4" />
                     <span>Call Now</span>
@@ -412,7 +469,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#125B33] py-3 text-sm font-semibold text-white"
                   >
-                    <FileText className="h-4 w-4" />
+                    <FileText className="h-4 w-4 text-[#F4C93B]" />
                     <span>Request Quote</span>
                   </Link>
                 </div>
@@ -420,17 +477,6 @@ export function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      {/* Continuous Scroll-Driven Green Line Passing Across the Navbar */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#E2E7E4]/60 overflow-hidden"
-      >
-        <motion.div
-          style={{ scaleX }}
-          className="h-full w-full origin-left bg-[#125B33] shadow-[0_0_8px_rgba(18,91,51,0.35)]"
-        />
       </div>
     </header>
   );

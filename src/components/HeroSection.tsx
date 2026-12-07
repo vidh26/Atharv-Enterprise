@@ -12,7 +12,8 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[580px] lg:min-h-[640px] flex-col justify-between overflow-hidden bg-[#062917] text-white"
+      data-nav-surface="dark"
+      className="relative flex min-h-[640px] lg:min-h-[700px] flex-col justify-between overflow-hidden bg-[#062917] text-white"
     >
       {/* Full-Bleed Industrial Backdrop with Directional Forest-Green Scrim */}
       <div className="pointer-events-none absolute inset-0">
@@ -31,8 +32,8 @@ export function HeroSection() {
         <div className="lg:hidden absolute inset-0 bg-[#062917]/86" />
       </div>
 
-      {/* Main Hero Copy */}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-20">
+      {/* Main Hero Copy (extra top padding for fixed transparent navbar) */}
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-4 sm:px-6 lg:px-8 pt-32 pb-14 sm:pt-36 sm:pb-18 lg:pt-36 lg:pb-20">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}

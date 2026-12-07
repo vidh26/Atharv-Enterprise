@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { MobileActionBar } from './components/MobileActionBar';
+import { PageBanner } from './components/PageBanner';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -77,32 +78,30 @@ function RouteEffects() {
 
 function NotFoundPage() {
   return (
-    <section className="mx-auto max-w-2xl px-6 py-28 text-center space-y-5">
-      <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#125B33]">
-        404 • Route Not Found
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#062917]">
-        This page could not be found
-      </h1>
-      <p className="text-sm text-[#4D5952]">
-        Explore our industrial insulation disciplines or return to the Atharv
-        Enterprise homepage.
-      </p>
-      <div className="flex flex-wrap justify-center gap-3 pt-2">
-        <Link
-          to="/"
-          className="rounded-lg bg-[#125B33] px-6 py-3 text-sm font-semibold text-white hover:bg-[#092D1B]"
-        >
-          Back to Home
-        </Link>
-        <Link
-          to="/services"
-          className="rounded-lg border border-[#D4DDD8] bg-[#F6F8F7] px-6 py-3 text-sm font-semibold text-[#062917] hover:bg-[#EAEFED]"
-        >
-          View Services
-        </Link>
-      </div>
-    </section>
+    <>
+      <PageBanner
+        eyebrow="404 • Route Not Found"
+        title="This page could not be found"
+        subtitle="Explore our industrial insulation disciplines or return to the Atharv Enterprise homepage."
+        breadcrumb="404"
+      />
+      <section className="mx-auto max-w-2xl px-6 py-20 text-center space-y-5">
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link
+            to="/"
+            className="rounded-lg bg-[#125B33] px-6 py-3 text-sm font-semibold text-white hover:bg-[#092D1B]"
+          >
+            Back to Home
+          </Link>
+          <Link
+            to="/services"
+            className="rounded-lg border border-[#D4DDD8] bg-[#F6F8F7] px-6 py-3 text-sm font-semibold text-[#062917] hover:bg-[#EAEFED]"
+          >
+            View Services
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
 

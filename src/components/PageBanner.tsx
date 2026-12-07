@@ -15,7 +15,10 @@ export function PageBanner({
   breadcrumb,
 }: PageBannerProps) {
   return (
-    <section className="relative overflow-hidden bg-[#062917] py-16 sm:py-20 text-white border-b border-[#0C3B24]">
+    <section
+      data-nav-surface="dark"
+      className="relative overflow-hidden bg-[#062917] pt-32 pb-16 sm:pt-36 sm:pb-20 text-white border-b border-[#0C3B24]"
+    >
       <div className="absolute inset-0">
         <img
           src="/images/brochure/photo-pipe-bridge.jpg"

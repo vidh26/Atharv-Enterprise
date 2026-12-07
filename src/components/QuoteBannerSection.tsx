@@ -93,6 +93,7 @@ export function QuoteBannerSection({
   return (
     <section
       id="quote"
+      data-nav-surface="dark"
       className="relative overflow-hidden bg-[#062917] py-20 sm:py-24 text-white"
     >
       <div className="absolute inset-0">

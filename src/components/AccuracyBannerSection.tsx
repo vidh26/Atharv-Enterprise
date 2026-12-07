@@ -22,6 +22,7 @@ export function AccuracyBannerSection() {
   return (
     <section
       id="accuracy"
+      data-nav-surface="dark"
       className="relative overflow-hidden bg-[#062917] py-24 sm:py-28 text-white"
     >
       <div className="absolute inset-0">

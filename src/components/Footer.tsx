@@ -9,6 +9,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
+      data-nav-surface="dark"
       className="bg-[#062917] pt-20 pb-24 lg:pb-10 text-white border-t border-white/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -194,10 +195,21 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A5B9AE]">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A5B9AE] text-center md:text-left">
           <span>
             © {CURRENT_YEAR} Atharv Enterprise. All rights reserved. Sister
             Company of {COMPANY_INFO.sisterCompany}.
+          </span>
+          <span>
+            Developed by{' '}
+            <a
+              href="https://www.camel-communication.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white hover:text-[#F4C93B] underline decoration-white/25 underline-offset-4 transition-colors"
+            >
+              Camel Communication
+            </a>
           </span>
           <span className="text-[#F4C93B] font-medium">
             {COMPANY_INFO.partnerLine}
