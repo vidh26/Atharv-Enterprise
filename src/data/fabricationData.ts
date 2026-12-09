@@ -273,27 +273,27 @@ export const INDUSTRIES_SERVED: IndustrySector[] = [
   {
     name: 'Chemical & Agro-Chemical',
     tagline: 'Process pipelines, reactors & heat exchangers across GIDC clusters.',
-    image: '/images/brochure/photo-pipe-bridge.jpg',
+    image: '/images/industries/chemical-agro.jpg',
   },
   {
     name: 'Pharmaceutical & Bulk Drug',
     tagline: 'Clean chilled water headers, reactors & dual-temp insulation.',
-    image: '/images/brochure/photo-cold-chiller.jpg',
+    image: '/images/industries/pharma-bulk-drug.jpg',
   },
   {
     name: 'Dye & Pigment Plants',
     tagline: 'High-temperature thermal efficiency and energy-saving cladding.',
-    image: '/images/brochure/photo-heat-exchanger.jpg',
+    image: '/images/industries/dye-pigment.jpg',
   },
   {
     name: 'Power Plants & HVAC',
     tagline: 'Steam lines, acoustic noise control & industrial underdeck roofs.',
-    image: '/images/brochure/photo-underdeck-roof.jpg',
+    image: '/images/industries/power-hvac.jpg',
   },
   {
     name: 'LNG & Cryogenic Storage',
     tagline: 'Ultra-low temperature PUF in-situ, PIR & cellular glass systems.',
-    image: '/images/brochure/photo-cryo-vessels.jpg',
+    image: '/images/industries/lng-cryogenic.jpg',
   },
 ];
 

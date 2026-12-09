@@ -40,13 +40,23 @@ export function HeroSection() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="max-w-2xl space-y-6"
         >
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F4C93B]/35 bg-[#062917]/75 px-3.5 py-1.5 backdrop-blur-sm">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#F4C93B]" />
-            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#F4C93B] uppercase">
-              Est. {COMPANY_INFO.established} • Sister Company of{' '}
-              {COMPANY_INFO.sisterCompany}
-            </span>
-          </div>
+          
+          
+          <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-[#F4C93B]/35 bg-[#062917]/75 px-3 py-2 backdrop-blur-sm sm:rounded-full sm:px-3.5 sm:py-1.5">
+  <ShieldCheck className="h-4 w-4 shrink-0 text-[#F4C93B]" />
+
+  <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+    <span className="font-mono text-[10px] font-bold tracking-wider text-[#F4C93B] sm:text-[11px]">
+      Est. {COMPANY_INFO.established}
+    </span>
+
+    <span className="hidden text-[#F4C93B] sm:inline">•</span>
+
+    <span className="break-words font-mono text-[10px] font-semibold leading-snug text-[#F4C93B] sm:text-[11px]">
+      Sister Company of {COMPANY_INFO.sisterCompany}
+    </span>
+  </div>
+</div>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-[-0.025em] leading-[1.08] text-white">
             Specialist In All Types Of{' '}

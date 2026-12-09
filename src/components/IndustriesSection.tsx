@@ -33,12 +33,12 @@ export function IndustriesSection() {
               }}
               className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E7E4] bg-[#F6F8F7] shadow-[0_6px_20px_rgba(6,41,23,0.04)] transition-shadow duration-300 hover:border-[#125B33]/40 hover:bg-white hover:shadow-[0_18px_36px_rgba(6,41,23,0.1)]"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-white border-b border-[#E2E7E4]">
+              <div className="relative aspect-square overflow-hidden bg-white border-b border-[#E2E7E4]">
                 <img
                   src={sector.image}
                   alt={sector.name}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.06]"
                 />
                 <span className="absolute top-2.5 left-2.5 rounded-md bg-[#062917]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-[#F4C93B]">
                   0{idx + 1}

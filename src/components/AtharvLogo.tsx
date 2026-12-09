@@ -18,15 +18,23 @@ export function AtharvLogo({
 
   return (
     <div className="inline-flex items-center gap-3.5 select-none bg-transparent">
-      <img
-        src="/images/atharv-logo-transparent.png"
-        alt="Atharv Enterprise Logo"
-        className={`${heightClass} w-auto block shrink-0 object-contain transition-all duration-300 ${
-          inverted
-            ? 'drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)]'
-            : 'drop-shadow-[0_1px_2px_rgba(6,41,23,0.3)]'
-        }`}
-      />
+      <div className="relative shrink-0">
+        <img
+          src="/images/atharv-logo-transparent.png"
+          alt="Atharv Enterprise Logo"
+          className={`${heightClass} w-auto block object-contain transition-opacity duration-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)] ${
+            inverted ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <img
+          src="/images/atharv-logo-green.png"
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 h-full w-full block object-contain transition-opacity duration-300 ${
+            inverted ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+      </div>
 
       {showTagline && (
         <span

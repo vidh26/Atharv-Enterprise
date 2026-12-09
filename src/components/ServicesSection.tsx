@@ -164,9 +164,7 @@ export function ServicesSection({
               <div className="sm:col-span-6 flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F6F8F7] font-mono text-xs font-bold text-[#062917] border border-[#E2E7E4] transition-colors duration-300 group-hover:bg-[#062917] group-hover:text-[#F4C93B] group-hover:border-[#062917]">
-                      {srv.number}
-                    </span>
+                    
                     <span className="rounded-md bg-[#F6F8F7] border border-[#E2E7E4] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#125B33]">
                       {srv.claddingFinish}
                     </span>
